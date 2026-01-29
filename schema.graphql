@@ -1,0 +1,21 @@
+# Swap event entity
+type SwapEvent {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  sender: String!
+  amount0In: BigInt!
+  amount1In: BigInt!
+  amount0Out: BigInt!
+  amount1Out: BigInt!
+  to: String!
+}
+
+# Sync event entity
+type SyncEvent {
+  id: ID!
+  block_number: BigInt!
+  timestamp: BigInt!
+  reserve0: BigInt!
+  reserve1: BigInt!
+}

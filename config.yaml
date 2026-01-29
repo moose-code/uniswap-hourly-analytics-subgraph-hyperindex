@@ -1,0 +1,17 @@
+# yaml-language-server: $schema=./node_modules/envio/evm.schema.json
+name: uniswap-hourly-analytics-hyperindex
+description: Uniswap V2 Pair Hourly Analytics Indexer
+contracts:
+  - name: UniswapV2Pair
+    handler: src/EventHandlers.ts
+    events:
+      - event: "Swap(address indexed sender, uint256 amount0In, uint256 amount1In, uint256 amount0Out, uint256 amount1Out, address indexed to)"
+      - event: "Sync(uint112 reserve0, uint112 reserve1)"
+chains:
+  - id: 1
+    start_block: 10093341
+    contracts:
+      - name: UniswapV2Pair
+        address:
+          - 0x0d4a11d5EEaaC28EC3F61d100daF4d40471f1852
+address_format: lowercase
